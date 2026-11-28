@@ -1,0 +1,559 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mashkare Community of Blood</title>
+<meta name="description" content="Mashkare Community of Blood — a volunteer network connecting patients with verified blood and SDP (platelet) donors.">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/logo-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --red:#b3122e; --red-dark:#8a0d22; --red-soft:#fbe9ec;
+  --ink:#1c1416; --ink-2:#5b4f52; --line:#eadfe1;
+  --bg:#fffaf8; --card:#ffffff; --cream:#f7efec;
+  --radius:18px; --shadow:0 10px 30px -12px rgba(120,20,40,.18);
+  --max:1160px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.15;letter-spacing:-.01em}
+a{color:inherit;text-decoration:none}
+img,svg{display:block}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+section{padding:96px 0}
+.eyebrow{display:inline-block;font-size:.78rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin-bottom:14px}
+.section-head{max-width:640px;margin-bottom:52px}
+.section-head h2{font-size:clamp(1.9rem,3.6vw,2.7rem);margin-bottom:14px}
+.section-head p{color:var(--ink-2);font-size:1.06rem}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border-radius:999px;font-weight:600;font-size:.97rem;transition:.2s;border:2px solid transparent;cursor:pointer}
+.btn-primary{background:var(--red);color:#fff}
+.btn-primary:hover{background:var(--red-dark);transform:translateY(-2px)}
+.btn-ghost{border-color:var(--ink);color:var(--ink)}
+.btn-ghost:hover{background:var(--ink);color:#fff}
+.btn-light{background:#fff;color:var(--red)}
+.btn-light:hover{transform:translateY(-2px)}
+
+/* nav */
+header{position:sticky;top:0;z-index:50;background:rgba(255,250,248,.88);backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:.25s}
+header.scrolled{border-color:var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+.brand{display:flex;align-items:center;gap:11px;font-family:Fraunces,serif;font-weight:700;font-size:1.12rem;line-height:1.1}
+.brand small{display:block;font-family:Inter;font-weight:500;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
+.nav-links{display:flex;gap:30px;font-size:.93rem;font-weight:500;color:var(--ink-2)}
+.nav-links a:hover{color:var(--red)}
+.nav .btn{padding:10px 20px;font-size:.88rem}
+.menu-btn{display:none;background:none;border:0;width:40px;height:40px;cursor:pointer}
+.menu-btn span{display:block;width:22px;height:2px;background:var(--ink);margin:5px auto;transition:.2s}
+
+/* hero */
+.hero{padding:70px 0 90px;position:relative;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center}
+.hero h1{font-size:clamp(2.5rem,5.6vw,4.3rem);margin-bottom:22px}
+.hero h1 em{font-style:italic;color:var(--red)}
+.hero p.lead{font-size:1.15rem;color:var(--ink-2);max-width:540px;margin-bottom:34px}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:14px}
+.hero-tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:38px}
+.tag{font-size:.82rem;font-weight:500;padding:7px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--ink-2)}
+.tag b{color:var(--red)}
+.hero-visual{position:relative;aspect-ratio:1/1;max-width:460px;justify-self:center;width:100%}
+.hero-visual .ring{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 35% 30%,#d8324f,var(--red) 45%,var(--red-dark));box-shadow:0 40px 80px -30px rgba(139,13,34,.55)}
+.hero-visual .logo-big{position:absolute;inset:5%;width:90%;height:90%;border-radius:50%;background:#fff;box-shadow:0 0 0 6px rgba(255,255,255,.25)}
+.brand img{width:46px;height:46px;border-radius:50%}
+footer .brand img{background:#fff;padding:2px;width:52px;height:52px}
+.tagline{font-family:Fraunces,serif;font-style:italic;color:var(--red);font-size:1.05rem;margin-top:-8px;margin-bottom:22px}
+.float-card{position:absolute;background:#fff;border-radius:14px;padding:14px 18px;box-shadow:var(--shadow);font-size:.85rem;display:flex;align-items:center;gap:12px;animation:float 6s ease-in-out infinite}
+.float-card .ic{width:36px;height:36px;border-radius:10px;background:var(--red-soft);display:grid;place-items:center;color:var(--red);font-weight:700}
+.float-card strong{display:block;font-size:.92rem}
+.float-card span{color:var(--ink-2);font-size:.78rem}
+.fc1{top:8%;left:-8%}
+.fc2{bottom:10%;right:-6%;animation-delay:-3s}
+@keyframes float{50%{transform:translateY(-10px)}}
+
+/* quote strip */
+.strip{background:var(--ink);color:#fff;padding:34px 0}
+.strip .wrap{display:flex;align-items:center;justify-content:center;gap:18px;text-align:center;font-family:Fraunces,serif;font-size:clamp(1.15rem,2.4vw,1.6rem);font-style:italic}
+
+/* about */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.pillar{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:34px;transition:.25s}
+.pillar:hover{box-shadow:var(--shadow);transform:translateY(-4px)}
+.pillar .ic{width:52px;height:52px;border-radius:14px;background:var(--red-soft);color:var(--red);display:grid;place-items:center;margin-bottom:20px}
+.pillar h3{font-size:1.35rem;margin-bottom:10px}
+.pillar p{color:var(--ink-2)}
+.types{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:28px}
+.type{border-radius:var(--radius);padding:36px;position:relative;overflow:hidden}
+.type.whole{background:var(--red);color:#fff}
+.type.sdp{background:var(--cream)}
+.type .time{font-family:Fraunces,serif;font-size:3rem;font-weight:700;line-height:1}
+.type .unit{font-size:.9rem;opacity:.8;margin-bottom:18px}
+.type h3{font-size:1.4rem;margin-bottom:12px}
+.type ul{list-style:none;display:grid;gap:8px}
+.type li{padding-left:22px;position:relative}
+.type li::before{content:"";position:absolute;left:0;top:.6em;width:8px;height:8px;border-radius:50%;background:currentColor;opacity:.55}
+
+/* process */
+.process{background:var(--cream)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;counter-reset:s}
+.step{background:var(--card);border-radius:var(--radius);padding:28px 24px;position:relative;counter-increment:s}
+.step::before{content:counter(s,decimal-leading-zero);font-family:Fraunces,serif;font-size:2.4rem;font-weight:700;color:var(--red);opacity:.22;position:absolute;top:14px;right:20px}
+.step h3{font-size:1.12rem;margin:6px 0 8px}
+.step p{font-size:.92rem;color:var(--ink-2)}
+.step .who{display:inline-block;font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.1em;padding:4px 10px;border-radius:999px;background:var(--red-soft);color:var(--red)}
+.note{margin-top:34px;display:flex;gap:14px;align-items:flex-start;background:#fff;border-left:4px solid var(--red);border-radius:10px;padding:18px 22px;color:var(--ink-2);font-size:.95rem}
+.note b{color:var(--ink)}
+
+/* request */
+.req-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.checklist{list-style:none;display:grid;gap:12px}
+.checklist li{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px}
+.checklist .tick{flex:none;width:24px;height:24px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-size:.8rem;margin-top:1px}
+.checklist small{display:block;color:var(--ink-2);font-size:.84rem}
+.sdp-box{margin-top:22px;background:var(--red-soft);border-radius:var(--radius);padding:24px}
+.sdp-box h4{font-size:1rem;margin-bottom:10px;color:var(--red-dark)}
+.sdp-box ul{padding-left:18px;color:var(--ink-2);font-size:.93rem;display:grid;gap:5px}
+.template{background:var(--ink);color:#f3e9eb;border-radius:var(--radius);padding:28px;position:sticky;top:96px}
+.tpl-tabs{display:flex;gap:8px;margin-bottom:18px}
+.tpl-tabs button{flex:1;background:rgba(255,255,255,.08);color:#fff;border:0;border-radius:10px;padding:10px;font:600 .88rem Inter;cursor:pointer}
+.tpl-tabs button.on{background:var(--red)}
+.template pre{font-family:ui-monospace,Consolas,monospace;font-size:.88rem;line-height:1.75;white-space:pre-wrap;background:rgba(255,255,255,.05);border-radius:12px;padding:20px;min-height:330px}
+.template .copy{margin-top:16px;width:100%;justify-content:center}
+.template .hint{font-size:.8rem;opacity:.65;margin-top:10px;text-align:center}
+
+/* donate */
+.donate{background:linear-gradient(180deg,var(--bg),var(--cream))}
+.elig{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:start}
+.qs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.q{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;cursor:pointer;user-select:none;transition:.15s;font-size:.93rem}
+.q:hover{border-color:var(--red)}
+.q input{appearance:none;flex:none;width:22px;height:22px;border:2px solid var(--line);border-radius:6px;display:grid;place-items:center;cursor:pointer;transition:.15s}
+.q input:checked{background:var(--red);border-color:var(--red)}
+.q input:checked::after{content:"✓";color:#fff;font-size:.8rem;font-weight:700}
+.q.flag input:checked{background:#a46b00;border-color:#a46b00}
+.qs-label{grid-column:1/-1;font-size:.78rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2);margin:14px 0 2px}
+.qs-label:first-child{margin-top:0}
+.result{background:var(--card);border-radius:var(--radius);padding:32px;box-shadow:var(--shadow);position:sticky;top:96px}
+.meter{height:10px;border-radius:99px;background:var(--line);overflow:hidden;margin:16px 0 20px}
+.meter i{display:block;height:100%;width:0;background:var(--red);transition:.35s}
+.result h3{font-size:1.5rem;margin-bottom:8px}
+.result p{color:var(--ink-2);font-size:.94rem}
+.result .disc{font-size:.78rem;margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+
+/* principles */
+.princ{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.pr{border-top:2px solid var(--red);padding:18px 4px 0}
+.pr b{font-family:Fraunces,serif;font-size:1.4rem;color:var(--red)}
+.pr p{font-weight:500;margin-top:6px;font-size:.98rem}
+
+/* team */
+.team{background:var(--cream)}
+.team-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:20px}
+.member{background:var(--card);border-radius:var(--radius);padding:28px 22px;text-align:center;transition:.25s}
+.member:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.avatar{width:84px;height:84px;margin:0 auto 18px;border-radius:50%;background:linear-gradient(135deg,var(--red),var(--red-dark));color:#fff;display:grid;place-items:center;font-family:Fraunces,serif;font-size:1.7rem;font-weight:600}
+.member h3{font-size:1.12rem}
+.member .role{color:var(--ink-2);font-size:.85rem;margin:6px 0 14px;min-height:2.6em}
+.member .word{display:inline-block;font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:5px 12px;border-radius:999px;background:var(--red-soft);color:var(--red)}
+
+/* faq */
+.faq{max-width:820px}
+details{border-bottom:1px solid var(--line);padding:22px 0}
+summary{cursor:pointer;list-style:none;font-weight:600;font-size:1.06rem;display:flex;justify-content:space-between;gap:20px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.5rem;line-height:1;color:var(--red);transition:.2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--ink-2);margin-top:12px}
+
+/* cta */
+.cta{padding:0 0 96px}
+.cta-box{background:radial-gradient(circle at 85% 20%,#d8324f,var(--red) 40%,var(--red-dark));color:#fff;border-radius:28px;padding:64px;display:grid;grid-template-columns:1.3fr .7fr;gap:40px;align-items:center}
+.cta-box h2{font-size:clamp(1.9rem,3.6vw,2.8rem);margin-bottom:14px}
+.cta-box p{opacity:.88;font-size:1.06rem}
+.cta-box .btns{display:flex;flex-direction:column;gap:12px;align-items:stretch}
+.cta-box .btn{justify-content:center}
+.btn-outline-light{border-color:rgba(255,255,255,.6);color:#fff}
+.btn-outline-light:hover{background:rgba(255,255,255,.12)}
+
+footer{background:var(--ink);color:#cbbfc2;padding:56px 0 30px;font-size:.9rem}
+.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;margin-bottom:40px}
+footer .brand{color:#fff}
+footer .brand small{color:#a3969a}
+footer h4{color:#fff;font-size:.85rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:14px}
+footer ul{list-style:none;display:grid;gap:8px}
+footer a:hover{color:#fff}
+.copy-line{border-top:1px solid rgba(255,255,255,.1);padding-top:24px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:.82rem}
+
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.reveal.in{opacity:1;transform:none}
+
+@media (max-width:1000px){
+  .steps{grid-template-columns:1fr 1fr}
+  .princ{grid-template-columns:repeat(2,1fr)}
+  .team-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:860px){
+  section{padding:72px 0}
+  .nav-links,.nav .btn{display:none}
+  .menu-btn{display:block}
+  .nav-links.open{display:flex;flex-direction:column;position:absolute;top:72px;left:0;right:0;background:var(--bg);padding:20px;gap:18px;border-bottom:1px solid var(--line)}
+  .hero-grid,.about-grid,.types,.req-grid,.elig,.cta-box,.foot{grid-template-columns:1fr}
+  .hero-visual{max-width:320px}
+  .fc1{left:0}.fc2{right:0}
+  .template,.result{position:static}
+  .cta-box{padding:40px 28px}
+}
+@media (max-width:560px){
+  .steps,.qs,.team-grid{grid-template-columns:1fr}
+  .princ{grid-template-columns:1fr}
+  .float-card{display:none}
+}
+</style>
+</head>
+<body>
+
+<header id="top">
+  <div class="wrap nav">
+    <a href="#top" class="brand">
+      <img src="assets/logo-192.png" alt="Mashkare Community of Blood logo">
+      <span>Mashkare<small>Community of Blood</small></span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#about">About</a>
+      <a href="#process">How it works</a>
+      <a href="#request">Need blood</a>
+      <a href="#donate">Donate</a>
+      <a href="#team">Team</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a href="#request" class="btn btn-primary">Request Blood</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Volunteer blood &amp; platelet network</span>
+      <h1>One donor can save <em>multiple lives.</em></h1>
+      <p class="tagline">Together We Care</p>
+      <p class="lead">Mashkare Community of Blood connects patients with verified, willing donors for whole blood and SDP (platelets). Every request is checked before it goes out and followed up every day until it is closed.</p>
+      <div class="hero-ctas">
+        <a href="#request" class="btn btn-primary">I need blood
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="#donate" class="btn btn-ghost">I want to donate</a>
+      </div>
+      <div class="hero-tags">
+        <span class="tag"><b>✓</b> Verified requests only</span>
+        <span class="tag"><b>✓</b> Whole blood &amp; SDP</span>
+        <span class="tag"><b>✓</b> Donor privacy respected</span>
+      </div>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+      <div class="ring"></div>
+      <img class="logo-big" src="assets/logo.png" alt="">
+      <div class="float-card fc1"><div class="ic">✓</div><div><strong>Request verified</strong><span>Prescription checked</span></div></div>
+      <div class="float-card fc2"><div class="ic">❤</div><div><strong>Donor connected</strong><span>Followed up daily</span></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="strip"><div class="wrap">“Every verified request matters.” 🩸</div></div>
+
+<section id="about">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Who we are</span>
+      <h2>An organised community of people who give blood</h2>
+      <p>We are volunteers, coordinators and a core team who handle every blood and SDP requirement in a clear, open and quick way, so patients, donors, volunteers and blood banks are never left confused.</p>
+    </div>
+    <div class="about-grid">
+      <div class="pillar reveal">
+        <div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4"/><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/></svg></div>
+        <h3>Verify before posting</h3>
+        <p>We speak to the patient's family and check a current-date doctor's prescription before any request reaches our donor groups.</p>
+      </div>
+      <div class="pillar reveal">
+        <div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14c3.2 0 5.5 2 5.5 5"/></svg></div>
+        <h3>A strong donor network</h3>
+        <p>We look in our own list of past blood and SDP donors first, then reach out to volunteers in the right city groups.</p>
+      </div>
+    </div>
+    <div class="types">
+      <div class="type whole reveal">
+        <div class="time">25–30</div><div class="unit">minutes</div>
+        <h3>Whole Blood Donation</h3>
+        <ul><li>Quick, safe and done under the blood bank's medical care</li><li>One unit can help more than one patient</li></ul>
+      </div>
+      <div class="type sdp reveal">
+        <div class="time" style="color:var(--red)">~3</div><div class="unit">hours</div>
+        <h3>SDP (Single Donor Platelet)</h3>
+        <ul><li>A machine separates out only the platelets</li><li>The rest of your blood is returned to you</li><li>Very important for patients with low platelet counts</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="process" id="process">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">How it works</span>
+      <h2>From request to closure, step by step</h2>
+      <p>Every requirement goes through the same process, so nothing gets missed and nobody is confused.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><span class="who">Patient family</span><h3>Share the details</h3><p>Patient name, hospital, blood group, type (blood or SDP), units needed and the attendant's contact number.</p></div>
+      <div class="step reveal"><span class="who">Mashkare team</span><h3>Verify the documents</h3><p>We check a current-date doctor's prescription or blood bank request slip.</p></div>
+      <div class="step reveal"><span class="who">Mashkare team</span><h3>Post the request</h3><p>A standard request message goes to the main volunteer group and the right city groups.</p></div>
+      <div class="step reveal"><span class="who">Mashkare team</span><h3>Find a donor</h3><p>We check our donor list first. If no donor is free, the core team asks more volunteers.</p></div>
+      <div class="step reveal"><span class="who">Volunteer</span><h3>Pre-screen the donor</h3><p>Basic questions on age, weight, health, medicines, tattoos and past donations.</p></div>
+      <div class="step reveal"><span class="who">Both sides</span><h3>Connect donor &amp; family</h3><p>The donor and the family get each other's contact details to fix a time.</p></div>
+      <div class="step reveal"><span class="who">Patient family</span><h3>Book the blood bank slot</h3><p>The family books the slot. Our team helps with communication.</p></div>
+      <div class="step reveal"><span class="who">Mashkare team</span><h3>Thank &amp; close</h3><p>Feedback, a digital certificate for the donor, and a closure message once all units are received.</p></div>
+    </div>
+    <div class="note reveal"><span>ℹ️</span><div><b>Please note:</b> going to the blood bank does not guarantee a donation. The blood bank does registration, a medical check, blood tests and an eligibility check first. If a donor is found medically unfit, we respect that decision and arrange another donor right away.</div></div>
+  </div>
+</section>
+
+<section id="request">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Need blood or platelets?</span>
+      <h2>Keep these details ready</h2>
+      <p>Complete details help us verify and post your request faster. Send them to us on Instagram DM.</p>
+    </div>
+    <div class="req-grid">
+      <div class="reveal">
+        <ul class="checklist">
+          <li><span class="tick">✓</span><div>Patient name &amp; age</div></li>
+          <li><span class="tick">✓</span><div>Hospital name &amp; location</div></li>
+          <li><span class="tick">✓</span><div>Blood group<small>Clearly mentioned</small></div></li>
+          <li><span class="tick">✓</span><div>Requirement type<small>Whole blood or SDP platelets</small></div></li>
+          <li><span class="tick">✓</span><div>Number of units &amp; date needed</div></li>
+          <li><span class="tick">✓</span><div>Attendant / relative contact number</div></li>
+          <li><span class="tick">✓</span><div>Current-date doctor prescription<small>Blood / SDP request slip, plus the treating doctor's name if available</small></div></li>
+        </ul>
+        <div class="sdp-box">
+          <h4>Extra checks for SDP requests</h4>
+          <ul>
+            <li>The prescription must have today's date</li>
+            <li>Platelet count must be below 20,000</li>
+            <li>The patient's name must be clearly visible on all reports and stickers</li>
+            <li>If no donor is arranged yet, please confirm with us every day that the need is still active</li>
+          </ul>
+        </div>
+      </div>
+      <div class="template reveal">
+        <div class="tpl-tabs">
+          <button class="on" data-t="blood">Whole Blood</button>
+          <button data-t="sdp">SDP Platelets</button>
+        </div>
+        <pre id="tpl"></pre>
+        <button class="btn btn-primary copy" id="copyBtn">Copy format</button>
+        <p class="hint">Fill it in and send it to us with the prescription photo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="donate" id="donate">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Become a donor</span>
+      <h2>Can I donate? A quick self-check</h2>
+      <p>These are the same questions our volunteers ask before connecting a donor. Tick the ones that apply to you.</p>
+    </div>
+    <div class="elig">
+      <div class="qs reveal" id="qs">
+        <div class="qs-label">Basic eligibility</div>
+        <label class="q"><input type="checkbox" data-k="must">I am above 18 years of age</label>
+        <label class="q"><input type="checkbox" data-k="must">I weigh more than 50 kg</label>
+        <label class="q"><input type="checkbox" data-k="must">I feel healthy today</label>
+        <label class="q"><input type="checkbox" data-k="must">No fever in the last 14 days</label>
+        <div class="qs-label">Tick if any of these apply</div>
+        <label class="q flag"><input type="checkbox" data-k="flag">Taking antibiotics or major medicines</label>
+        <label class="q flag"><input type="checkbox" data-k="flag">Recent surgery</label>
+        <label class="q flag"><input type="checkbox" data-k="flag">Pregnant / breastfeeding</label>
+        <label class="q flag"><input type="checkbox" data-k="flag">A chronic disease</label>
+        <label class="q flag"><input type="checkbox" data-k="flag">Tattoo or piercing in recent months</label>
+        <label class="q flag"><input type="checkbox" data-k="flag">Taking gym supplements</label>
+        <label class="q flag"><input type="checkbox" data-k="flag">Recent vaccination</label>
+        <label class="q flag"><input type="checkbox" data-k="flag">Alcohol recently</label>
+      </div>
+      <div class="result reveal">
+        <span class="eyebrow" style="margin:0">Your result</span>
+        <div class="meter"><i id="meter"></i></div>
+        <h3 id="resTitle">Start ticking ✓</h3>
+        <p id="resText">Answer the basic questions to see if you may be able to donate.</p>
+        <a href="https://www.instagram.com/mashkare_community_of_blood" target="_blank" rel="noopener" class="btn btn-primary" style="margin-top:22px;width:100%;justify-content:center">Join as a donor</a>
+        <p class="disc">This is only a first check. The final decision is always made by the blood bank's medical team after screening and tests. For SDP, also tell us about any recent SDP donation and whether you are fine with a ~3 hour process.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="principles">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">What we stand for</span>
+      <h2>Our 10 core principles</h2>
+    </div>
+    <div class="princ">
+      <div class="pr reveal"><b>01</b><p>Verify before posting</p></div>
+      <div class="pr reveal"><b>02</b><p>Respect donor privacy</p></div>
+      <div class="pr reveal"><b>03</b><p>Never force donation</p></div>
+      <div class="pr reveal"><b>04</b><p>Maintain accurate records</p></div>
+      <div class="pr reveal"><b>05</b><p>Daily follow-up on active requests</p></div>
+      <div class="pr reveal"><b>06</b><p>Put donor safety first</p></div>
+      <div class="pr reveal"><b>07</b><p>Communicate clearly with everyone</p></div>
+      <div class="pr reveal"><b>08</b><p>Appreciate every donor</p></div>
+      <div class="pr reveal"><b>09</b><p>Build long-term donor relationships</p></div>
+      <div class="pr reveal"><b>10</b><p>Save lives through organised teamwork</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="team" id="team">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Core team</span>
+      <h2>The people behind every request</h2>
+    </div>
+    <div class="team-grid">
+      <div class="member reveal"><div class="avatar">JS</div><h3>Jay Solanki</h3><p class="role">Founder &amp; Requirement Head</p><span class="word">Coordination</span></div>
+      <div class="member reveal"><div class="avatar">SP</div><h3>Shlok Pandya</h3><p class="role">Co-Founder &amp; Donor Network Head</p><span class="word">Networking</span></div>
+      <div class="member reveal"><div class="avatar">DR</div><h3>Divyaraj Rajput</h3><p class="role">Operations &amp; Strategy Head</p><span class="word">Optimization</span></div>
+      <div class="member reveal"><div class="avatar">JP</div><h3>Jeel Patel</h3><p class="role">Social Media &amp; Technical Lead</p><span class="word">Engagement</span></div>
+      <div class="member reveal"><div class="avatar">HT</div><h3>Hiren Thakkar</h3><p class="role">Data &amp; System Management Lead</p><span class="word">Management</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap faq">
+    <div class="section-head reveal">
+      <span class="eyebrow">FAQ</span>
+      <h2>Common questions</h2>
+    </div>
+    <details class="reveal"><summary>What is SDP and how is it different from whole blood?</summary><p>SDP (Single Donor Platelet) donation collects only platelets using a machine and returns the rest of your blood to you. It takes about 3 hours. A whole blood donation takes 25–30 minutes.</p></details>
+    <details class="reveal"><summary>Who books the slot at the blood bank?</summary><p>The patient's relative books the donation slot with the blood bank. The Mashkare team helps with communication between the donor, the family and the blood bank.</p></details>
+    <details class="reveal"><summary>What happens if no donor is found right away?</summary><p>The family confirms with us every day that the need is still active, and we post the request again in the donor groups. A request stays open until all the required units are received.</p></details>
+    <details class="reveal"><summary>Will my details as a donor be shared publicly?</summary><p>No. Your contact is shared only with the patient's family for that request. We feature donors on Instagram only if they give permission.</p></details>
+    <details class="reveal"><summary>Do donors get anything for donating?</summary><p>Every donor gets a digital certificate of appreciation with their name, donation type and date. Donation is always voluntary, and we never force anyone to donate.</p></details>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <div class="cta-box reveal">
+      <div>
+        <h2>Be the reason someone gets another day.</h2>
+        <p>Follow us on Instagram to see live requirements, join the donor community, or send us a request.</p>
+      </div>
+      <div class="btns">
+        <a class="btn btn-light" href="https://www.instagram.com/mashkare_community_of_blood" target="_blank" rel="noopener">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+          @mashkare_community_of_blood</a>
+        <a class="btn btn-outline-light" href="#request">Request blood</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a href="#top" class="brand">
+          <img src="assets/logo-192.png" alt="Mashkare Community of Blood logo">
+          <span>Mashkare<small>Community of Blood</small></span>
+        </a>
+        <p style="margin-top:16px;max-width:320px">A volunteer network for blood and SDP (platelet) donation. Verified requests, willing donors, organised teamwork.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul><li><a href="#about">About</a></li><li><a href="#process">How it works</a></li><li><a href="#donate">Donate</a></li><li><a href="#team">Team</a></li></ul>
+      </div>
+      <div>
+        <h4>Connect</h4>
+        <ul><li><a href="https://www.instagram.com/mashkare_community_of_blood" target="_blank" rel="noopener">Instagram</a></li><li><a href="#request">Request blood</a></li><li><a href="#faq">FAQ</a></li></ul>
+      </div>
+    </div>
+    <div class="copy-line"><span>© <span id="yr"></span> Mashkare Community of Blood</span><span>Made with ❤️ for every donor</span></div>
+  </div>
+</footer>
+
+<script>
+// sticky header + mobile menu
+const hdr=document.querySelector('header');
+addEventListener('scroll',()=>hdr.classList.toggle('scrolled',scrollY>10),{passive:true});
+const links=document.getElementById('navLinks');
+document.getElementById('menuBtn').onclick=()=>links.classList.toggle('open');
+links.querySelectorAll('a').forEach(a=>a.onclick=()=>links.classList.remove('open'));
+document.getElementById('yr').textContent=new Date().getFullYear();
+
+// reveal on scroll
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+// request templates (from SOP Step 3)
+const T={
+blood:`🚨 BLOOD REQUIREMENT 🚨
+
+Patient Name:
+Age:
+Hospital:
+Location:
+Blood Group:
+Units Required:
+Required Date:
+Attendant Contact:
+
+Requested By: Mashkare Community of Blood
+Please contact only if eligible to donate.
+#BloodDonation #SaveLife`,
+sdp:`🚨 URGENT SDP DONOR REQUIRED 🚨
+
+Patient Name:
+Hospital:
+Location:
+Blood Group:
+Platelet Count:
+Units Needed:
+Attendant Contact:
+
+Current Date Prescription Verified ✅
+Requested By: Mashkare Community of Blood
+Only eligible SDP donors may contact.`};
+let cur='blood';const pre=document.getElementById('tpl');pre.textContent=T.blood;
+document.querySelectorAll('.tpl-tabs button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.tpl-tabs button').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on');cur=b.dataset.t;pre.textContent=T[cur];
+});
+const cb=document.getElementById('copyBtn');
+cb.onclick=async()=>{
+  try{await navigator.clipboard.writeText(T[cur]);cb.textContent='Copied ✓'}
+  catch{cb.textContent='Select the text & copy'}
+  setTimeout(()=>cb.textContent='Copy format',1800);
+};
+
+// eligibility self-check
+const boxes=[...document.querySelectorAll('#qs input')];
+const must=boxes.filter(b=>b.dataset.k==='must'),flag=boxes.filter(b=>b.dataset.k==='flag');
+const m=document.getElementById('meter'),rt=document.getElementById('resTitle'),rx=document.getElementById('resText');
+function upd(){
+  const ok=must.filter(b=>b.checked).length,fl=flag.filter(b=>b.checked).length;
+  m.style.width=(ok/must.length*100)+'%';
+  m.style.background=fl?'#a46b00':'var(--red)';
+  if(!ok&&!fl){rt.textContent='Start ticking ✓';rx.textContent='Answer the basic questions to see if you may be able to donate.';return}
+  if(fl){rt.textContent='Check with us first';rx.textContent='One or more of your answers may mean you have to wait before donating. Message us and our volunteers will guide you on the waiting period.';return}
+  if(ok<must.length){rt.textContent='Almost there';rx.textContent=`${ok} of ${must.length} basic conditions met. All four are needed to donate.`;return}
+  rt.textContent='You may be eligible 🎉';rx.textContent='You meet the basic conditions. Join our donor community so we can reach you when a patient with your blood group needs help.';
+}
+boxes.forEach(b=>b.onchange=upd);
+</script>
+</body>
+</html>
